@@ -100,6 +100,38 @@ describe('admin shell', { concurrency: 3 }, () => {
     assert.deepEqual(await layoutProblems(page, ['.admin-sidebar']), []);
   });
 
+  test('every button shows words when icons cannot load', async () => {
+    for (const [width, section] of [[360, 'queue'], [1440, 'queue'], [360, 'yakap-prescription'], [1440, 'yakap-prescription']]) {
+      const page = await openStaff(app, { page: 'admin', width, height: 900, section, blockCdn: true });
+      const check = async (scope) => {
+        const blank = await page.locator(`${scope} button`).evaluateAll((buttons) => buttons.filter((b) => {
+          const added = getComputedStyle(b, '::after').content.replace(/^(none|normal)$|"/g, '');
+          return b.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !/[\p{L}×]/u.test(b.innerText + added);
+        }).map((b) => b.id || b.className));
+        assert.deepEqual(blank, [], `${section} ${scope} at ${width}`);
+        assert.deepEqual(await layoutProblems(page, [scope]), [], `${section} ${scope} at ${width}`);
+        const cut = await page.locator(`${scope} button`).evaluateAll((els) => els.filter((b) => b.checkVisibility() && b.scrollWidth > b.clientWidth + 1).map((b) => b.id || b.className));
+        assert.deepEqual(cut, [], `words cut off, ${section} ${scope} at ${width}`);
+      };
+      await check('.admin-header');
+      await check('.admin-main');
+      if (width === 1440) {
+        await page.locator('.sidebar-toggle-btn').click();
+        await page.waitForTimeout(400);
+        await check('.admin-sidebar');
+      }
+      await page.locator('#message-btn').click();
+      await page.waitForTimeout(300);
+      await check('#message-popup');
+    }
+  });
+
+  test('buttons show only their icon when icons load', async () => {
+    const page = await openStaff(app, { page: 'admin', width: 390, section: 'queue' });
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator('.btn-tbl-delete').first().evaluate((b) => getComputedStyle(b, '::after').content), 'none');
+  });
+
   test('new patient alert sits below the phone header', async () => {
     const page = await openStaff(app, { page: 'admin', width: 390 });
     await page.evaluate(() => document.getElementById('admin-notification').classList.add('visible'));

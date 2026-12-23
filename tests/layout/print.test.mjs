@@ -51,3 +51,17 @@ test('consultation print is unchanged', async () => {
     return html.replace(/\r\n/g, '\n');
   }));
 });
+
+// The browser repeats the print window on every sheet, so a second page is a second prescription.
+test('a prescription prints on exactly one sheet', async () => {
+  for (const [width, height] of [[1440, 900], [768, 1024], [390, 812]]) {
+    const page = await openStaff(app, { page: 'admin', width, height, section: 'yakap-prescription' });
+    await page.evaluate(() => document.querySelector('.btn-print-half-a4').click());
+    for (const mode of ['single', 'dual']) {
+      await page.evaluate((m) => document.getElementById(`btn-print-mode-${m}`).click(), mode);
+      await page.waitForTimeout(300);
+      const pdf = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1');
+      assert.equal(pdf.match(/\/Type\s*\/Page\b(?!s)/g).length, 1, `${mode} at ${width}x${height}`);
+    }
+  }
+});

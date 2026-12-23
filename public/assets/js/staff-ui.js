@@ -49,7 +49,17 @@ function initAddPatientToggle() {
   });
 }
 
+// Icons come from the internet. Without them, buttons show words instead (see .no-icons in staff.css).
+function initIconFallback() {
+  const setMissing = (missing) => document.documentElement.classList.toggle('no-icons', missing);
+  const slow = setTimeout(() => setMissing(true), 3000);
+  document.fonts.load('900 16px "Font Awesome 6 Free"')
+    .then((fonts) => setMissing(fonts.length === 0), () => setMissing(true))
+    .finally(() => clearTimeout(slow));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initIconFallback();
   initMoreMenu();
   initAddPatientToggle();
 });

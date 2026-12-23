@@ -143,3 +143,11 @@
     visibility: hidden !important;
   }
 }
+
+/* Added for the new page layout: without this the hidden page behind the sheet runs onto a second
+   page, and the browser prints the prescription again there. */
+@media print {
+  html, body {
+    overflow: hidden !important;
+  }
+}

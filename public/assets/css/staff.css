@@ -2540,3 +2540,52 @@
     gap: 20px;
   }
 }
+
+/* ---------- No internet: words in place of icons ---------- */
+.no-icons i[class*="fa-"] {
+  display: none;
+}
+
+.no-icons :is(.mockup-tbl-btn, .action-btn-sm, .chat-tool-btn, .message-send-btn, .message-btn, .sidebar-toggle-btn, .mockup-filter-btn) {
+  width: auto;
+  min-width: 44px;
+  max-width: none;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.no-icons .btn-tbl-prioritize::after { content: "To top"; }
+.no-icons .btn-tbl-edit::after { content: "Edit"; }
+.no-icons .btn-tbl-serve::after { content: attr(aria-label); }
+.no-icons .btn-tbl-skip::after { content: "Skip"; }
+.no-icons .btn-tbl-delete::after,
+.no-icons .btn-delete-rx::after { content: "Delete"; }
+.no-icons .btn-view-rx-png::after { content: "View"; }
+.no-icons #message-btn::after { content: "Chat"; }
+.no-icons #toggle-sound-btn::after { content: "Sound"; }
+.no-icons #cleanup-messages-btn::after { content: "Delete old"; }
+.no-icons .chat-tool-btn.close-btn::after { content: "Close"; }
+.no-icons #message-send-btn::after { content: "Send"; }
+.no-icons .sidebar-toggle-btn::after { content: "Menu"; }
+.no-icons .mockup-filter-btn::after { content: "Filter"; }
+
+@media (min-width: 1024px) {
+  .no-icons .admin-sidebar.collapsed {
+    width: 100px;
+  }
+
+  .no-icons .collapsed .nav-icon {
+    display: none;
+  }
+
+  .no-icons .collapsed .nav-label {
+    display: block;
+    flex: none;
+    max-width: 100%;
+    font-size: 0.65rem;
+    text-align: center;
+    white-space: normal;
+  }
+}

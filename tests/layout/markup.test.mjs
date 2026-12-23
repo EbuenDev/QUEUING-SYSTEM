@@ -28,3 +28,8 @@ test('admin alert and footer are not inside the logout pop-up', async () => {
     assert.equal(await admin.locator(selector).count(), 1, selector);
   }
 });
+
+// With viewport-fit=cover a phone held sideways puts the menu under its camera notch.
+test('admin page leaves the notch area to the browser', () => {
+  assert.doesNotMatch(readFileSync(`${root}/public/admin.html`, 'utf8'), /viewport-fit=cover/);
+});
