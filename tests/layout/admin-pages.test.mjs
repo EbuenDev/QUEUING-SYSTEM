@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, describe } from 'node:test';
 import { layoutProblems, openSection, openStaff, SIZES, startApp, test } from './helpers.mjs';
 
-const SECTIONS = ['dashboard', 'followup', 'history', 'records', 'video'];
+const SECTION_GROUPS = [['dashboard', 'followup', 'history', 'records', 'video'], ['yakap-prescription', 'about']];
 
 let app;
 before(async () => { app = await startApp(); });
@@ -17,16 +17,18 @@ const inView = async (page, selector) => {
 
 describe('admin pages', { concurrency: 3 }, () => {
   for (const scenario of ['empty', 'normal', 'many', 'long']) {
-    test(`sections have no layout problems (${scenario})`, async () => {
-      const page = await open({ width: 360, scenario });
-      for (const section of SECTIONS) {
-        await openSection(page, section);
-        for (const size of SIZES) {
-          await page.setViewportSize(size);
-          assert.deepEqual(await layoutProblems(page), [], `${section} at ${size.width}x${size.height}`);
+    for (const sections of SECTION_GROUPS) {
+      test(`${sections.join(', ')} have no layout problems (${scenario})`, async () => {
+        const page = await open({ width: 360, scenario });
+        for (const section of sections) {
+          await openSection(page, section);
+          for (const size of SIZES) {
+            await page.setViewportSize(size);
+            assert.deepEqual(await layoutProblems(page), [], `${section} at ${size.width}x${size.height}`);
+          }
         }
-      }
-    });
+      });
+    }
   }
 
   test('overview cards: 2 per row at 390, 4 at 1440', async () => {
@@ -77,4 +79,44 @@ describe('admin pages', { concurrency: 3 }, () => {
       assert.deepEqual(await layoutProblems(page, ['#edit-patient-modal']), []);
     });
   }
+
+  test('prescription cards label every value and name every button', async () => {
+    const page = await open({ width: 390, section: 'yakap-prescription' });
+    const row = page.locator('#admin-yakap-prescriptions-table-body tr').first();
+    const labels = await row.locator('td[data-label]').evaluateAll((cells) => cells.map((c) => c.dataset.label));
+    assert.deepEqual(labels, ['Rx Number', 'Patient', 'Queue #', 'Uploaded', 'Doctor', 'Status']);
+    const names = await row.locator('button').evaluateAll((buttons) => buttons.map((b) => b.getAttribute('aria-label') || b.innerText.trim()));
+    assert.deepEqual(names, ['Print (Half A4)', 'View Full PNG', 'Delete Prescription']);
+  });
+
+  test('prescriptions are a table on desktop, and nothing scrolls sideways on tablets', async () => {
+    const page = await open({ width: 768, section: 'yakap-prescription', scenario: 'long' });
+    const spare = () => page.locator('.queue-table-wrap').evaluate((el) => el.clientWidth - el.scrollWidth);
+    assert.ok(await spare() >= 0);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    assert.ok(await page.locator('.yakap-table thead').isVisible());
+    assert.ok(await spare() >= 0);
+  });
+
+  test('print window and image viewer keep their buttons reachable', async () => {
+    const page = await open({ width: 390, section: 'yakap-prescription' });
+    const buttons = {
+      '#yakap-half-a4-print-modal': ['#btn-print-mode-single', '#btn-print-mode-dual', '#btn-trigger-half-a4-print', '#btn-close-print-modal'],
+      '#yakap-image-view-modal': ['#btn-download-rx-png', '#btn-close-view-modal'],
+    };
+    for (const [modal, opener] of [['#yakap-half-a4-print-modal', '.btn-print-half-a4'], ['#yakap-image-view-modal', '.btn-view-rx-png']]) {
+      await page.locator(opener).first().click();
+      await page.waitForTimeout(400);
+      for (const [width, height] of [[390, 812], [768, 1024], [812, 375], [1440, 900]]) {
+        await page.setViewportSize({ width, height });
+        for (const button of buttons[modal]) assert.ok(await inView(page, button), `${button} at ${width}x${height}`);
+        assert.deepEqual(await layoutProblems(page, [modal]), [], `${modal} at ${width}x${height}`);
+        const image = await box(page, modal === '#yakap-half-a4-print-modal' ? '.yakap-print-body' : '.yakap-view-body');
+        assert.ok(image.height >= 100, `preview is ${image.height}px high at ${width}x${height}`);
+      }
+      await page.setViewportSize({ width: 390, height: 812 });
+      await page.locator(buttons[modal].at(-1)).click();
+      await page.waitForTimeout(400);
+    }
+  });
 });

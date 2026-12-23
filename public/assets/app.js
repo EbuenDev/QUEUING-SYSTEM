@@ -6652,17 +6652,17 @@ function renderAdminPrescriptions() {
             <img src="${pngUrl}" alt="Rx PNG" class="yakap-table-thumb" />
           </div>
         </td>
-        <td><strong class="mono-code" style="font-family: monospace; color: #1e40af;">${escapeHtml(rx.rxNumber)}</strong></td>
-        <td>
+        <td data-label="Rx Number"><strong class="mono-code" style="font-family: monospace; color: #1e40af;">${escapeHtml(rx.rxNumber)}</strong></td>
+        <td data-label="Patient">
           <strong>${escapeHtml(rx.patientName)}</strong>
           ${rx.clinicalNotes ? `<br><small class="text-muted">${escapeHtml(rx.clinicalNotes)}</small>` : ''}
         </td>
-        <td>
+        <td data-label="Queue #">
           ${rx.queueNumber ? `<span class="badge queue-num-badge">#${rx.queueNumber}</span>` : '<span class="text-muted">—</span>'}
         </td>
-        <td><small class="time-stamp">${formatDateTimeDisplay(rx.createdAt)}</small></td>
-        <td><span class="doctor-badge"><i class="fa-solid fa-user-doctor"></i> ${escapeHtml(rx.doctorName || 'Doctor')}</span></td>
-        <td>
+        <td data-label="Uploaded"><small class="time-stamp">${formatDateTimeDisplay(rx.createdAt)}</small></td>
+        <td data-label="Doctor"><span class="doctor-badge"><i class="fa-solid fa-user-doctor"></i> ${escapeHtml(rx.doctorName || 'Doctor')}</span></td>
+        <td data-label="Status">
           <span class="status-badge ${isPrinted ? 'printed' : 'pending'}">
             <i class="fa-solid ${isPrinted ? 'fa-circle-check' : 'fa-clock'}"></i>
             ${isPrinted ? 'Printed' : 'Pending Print'}
@@ -6670,14 +6670,14 @@ function renderAdminPrescriptions() {
           ${rx.printedAt ? `<br><small class="text-muted" style="font-size: 0.72rem;">Printed at ${formatTimeOnly(rx.printedAt)}</small>` : ''}
         </td>
         <td>
-          <div style="display: flex; gap: 6px; align-items: center;">
+          <div class="rx-actions">
             <button type="button" class="btn-print-half-a4" data-rx-id="${rx.id}" title="Print in Landscape Mode Half of an A4 Paper">
               <i class="fa-solid fa-print"></i> Print (Half A4)
             </button>
-            <button type="button" class="action-btn-sm btn-view-rx-png" data-rx-id="${rx.id}" title="View Full PNG">
+            <button type="button" class="action-btn-sm btn-view-rx-png" data-rx-id="${rx.id}" title="View Full PNG" aria-label="View Full PNG">
               <i class="fa-solid fa-eye"></i>
             </button>
-            <button type="button" class="action-btn-sm danger btn-delete-rx" data-rx-id="${rx.id}" title="Delete Prescription">
+            <button type="button" class="action-btn-sm danger btn-delete-rx" data-rx-id="${rx.id}" title="Delete Prescription" aria-label="Delete Prescription">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>
