@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { after, before, describe, test } from 'node:test';
-import { layoutProblems, openStaff, postsFrom, SIZES, startApp } from './helpers.mjs';
+import { after, before, describe } from 'node:test';
+import { layoutProblems, openStaff, postsFrom, SIZES, startApp, test } from './helpers.mjs';
 
 let app;
 before(async () => { app = await startApp(); });
@@ -9,7 +9,7 @@ after(() => app.stop());
 const CARDS = ['.card-current-patient', '.card-next-patient', '.card-add-patient', '.card-waiting-list'];
 const openQueue = (options) => openStaff(app, { page: 'admin', section: 'queue', ...options });
 
-describe('admin queue', { concurrency: 4 }, () => {
+describe('admin queue', { concurrency: 3 }, () => {
   for (const scenario of ['empty', 'normal', 'many', 'long']) {
     test(`queue has no layout problems (${scenario})`, async () => {
       const page = await openQueue({ width: 360, scenario });

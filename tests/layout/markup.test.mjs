@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { after, before, test } from 'node:test';
-import { openStaff, parentTag, root, startApp } from './helpers.mjs';
+import { after, before } from 'node:test';
+import { openStaff, parentTag, root, startApp, test } from './helpers.mjs';
 
 let app;
 before(async () => { app = await startApp(); });

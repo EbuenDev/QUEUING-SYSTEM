@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { after, before, describe, test } from 'node:test';
-import { openStaff, postsFrom, startApp } from './helpers.mjs';
+import { after, before, describe } from 'node:test';
+import { openStaff, postsFrom, startApp, test } from './helpers.mjs';
 
 let app;
 before(async () => { app = await startApp(); });
@@ -8,7 +8,7 @@ after(() => app.stop());
 
 const openAdmin = (section) => openStaff(app, { page: 'admin', width: 1440, height: 900, section });
 
-describe('admin actions', { concurrency: 4 }, () => {
+describe('admin actions', { concurrency: 3 }, () => {
   test('Add Patient sends every field', async () => {
     const page = await openAdmin('queue');
     const posts = await postsFrom(page, async () => {
@@ -19,7 +19,6 @@ describe('admin actions', { concurrency: 4 }, () => {
       await page.click('.mockup-btn-add');
     });
     assert.deepEqual(posts, [{ action: 'add', name: 'New Test Patient', philHealthId: '00-123456789-0', patientStatus: 'senior', philHealthStatus: 'registered' }]);
-    await page.context().close();
   });
 
   for (const [button, expected] of [
@@ -36,7 +35,6 @@ describe('admin actions', { concurrency: 4 }, () => {
     test(`${button} sends ${expected.action}`, async () => {
       const page = await openAdmin('queue');
       assert.deepEqual(await postsFrom(page, () => page.click(button)), [expected]);
-      await page.context().close();
     });
   }
 
@@ -48,7 +46,6 @@ describe('admin actions', { concurrency: 4 }, () => {
       await page.click('#followup-form button[type="submit"]');
     });
     assert.deepEqual(posts, [{ action: 'send-to-followup', id: 'p0', followUpReason: 'Laboratory' }]);
-    await page.context().close();
   });
 
   test('Edit saves the changed patient', async () => {
@@ -60,7 +57,6 @@ describe('admin actions', { concurrency: 4 }, () => {
       await page.click('#edit-patient-form button[type="submit"]');
     });
     assert.deepEqual(posts, [{ action: 'edit', id: 'p2', name: 'Changed Name', philHealthId: '00-000000002-0', patientStatus: 'pwd', philHealthStatus: 'other-facility' }]);
-    await page.context().close();
   });
 
   test('dragging row 4 above row 2 sends the new order', async () => {
@@ -68,7 +64,6 @@ describe('admin actions', { concurrency: 4 }, () => {
     const posts = await postsFrom(page, () =>
       page.dragAndDrop('#patient-list tr[data-id="p3"]', '#patient-list tr[data-id="p1"]', { sourcePosition: { x: 12, y: 12 }, targetPosition: { x: 12, y: 4 } }));
     assert.deepEqual(posts, [{ action: 'reorder-queue', patientIds: ['p0', 'p3', 'p1', 'p2', 'p4', 'p5', 'p6', 'p7'] }]);
-    await page.context().close();
   });
 
   // app.js returns early for buttons without data-action, so these two never worked on the admin page.
@@ -77,7 +72,6 @@ describe('admin actions', { concurrency: 4 }, () => {
       const page = await openAdmin('followup');
       const posts = await postsFrom(page, () => page.click(`#admin-followup-list [data-doctor-action="${action}"][data-id="p6"]`));
       assert.deepEqual(posts, [{ action, id: 'p6' }]);
-      await page.context().close();
     });
   }
 
@@ -89,7 +83,6 @@ describe('admin actions', { concurrency: 4 }, () => {
       await page.click('#edit-history-form button[type="submit"]');
     });
     assert.deepEqual(posts, [{ action: 'edit-history', id: 'h1', icdCode: 'I10', consultationDetails: 'Sample notes for layout check only' }]);
-    await page.context().close();
   });
 
   test('chat sends the message', async () => {
@@ -102,7 +95,6 @@ describe('admin actions', { concurrency: 4 }, () => {
     assert.equal(posts.length, 1);
     assert.equal(posts[0].action, 'send-message');
     assert.equal(posts[0].message, 'Hello doctor');
-    await page.context().close();
   });
 
   test('video save sends the playlist', async () => {
@@ -115,7 +107,6 @@ describe('admin actions', { concurrency: 4 }, () => {
     const saved = posts.find((p) => p.action === 'save-video-config');
     assert.equal(saved.playlistUrl, 'https://www.youtube.com/playlist?list=PLnew');
     assert.equal(saved.playlistTitle, 'New Videos');
-    await page.context().close();
   });
 
   test('video pause sends a remote command', async () => {
@@ -123,7 +114,6 @@ describe('admin actions', { concurrency: 4 }, () => {
     const posts = await postsFrom(page, () => page.click('#video-remote-toggle-btn'));
     assert.equal(posts[0].action, 'video-control');
     assert.equal(posts[0].command, 'pause');
-    await page.context().close();
   });
 
   test('prescription delete sends its id', async () => {
@@ -131,7 +121,6 @@ describe('admin actions', { concurrency: 4 }, () => {
     page.on('dialog', (dialog) => dialog.accept());
     const posts = await postsFrom(page, () => page.click('.btn-delete-rx[data-rx-id="rx0"]'));
     assert.deepEqual(posts, [{ action: 'delete-prescription', id: 'rx0' }]);
-    await page.context().close();
   });
 
   test('logout returns to sign-in', async () => {
@@ -140,6 +129,5 @@ describe('admin actions', { concurrency: 4 }, () => {
     await Promise.all([page.waitForEvent('load'), page.click('#confirm-logout-btn')]);
     await page.waitForSelector('#login-card', { state: 'visible' });
     assert.equal(await page.isVisible('#admin-panel'), false);
-    await page.context().close();
   });
 });

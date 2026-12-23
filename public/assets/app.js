@@ -2942,12 +2942,12 @@ async function loadPlaylistLibrary() {
               ${isPlaying ? 'Stop' : 'Play'}
             </button>
             <button class="btn btn-secondary" type="button"
-                    data-library-action="open"
+                    data-library-action="open" aria-label="Open on YouTube"
                     data-playlist-url="${escapeHtml(item.playlistUrl)}">
               <i class="fa-brands fa-youtube"></i>
             </button>
             <button class="btn btn-danger" type="button"
-                    data-library-action="delete"
+                    data-library-action="delete" aria-label="Delete playlist"
                     data-library-id="${item.id}"
                     data-playlist-title="${escapeHtml(item.playlistTitle)}">
               <i class="fa-solid fa-trash-can"></i>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { after, before, test } from 'node:test';
-import { openStaff, root, startApp } from './helpers.mjs';
+import { after, before } from 'node:test';
+import { openStaff, root, startApp, test } from './helpers.mjs';
 
 const file = `${root}/tests/layout/print-baseline.json`;
 const updating = process.env.UPDATE_BASELINE === '1';
@@ -39,7 +39,6 @@ for (const mode of ['single', 'dual']) {
       const visible = [...document.querySelectorAll('body *')].filter((el) => getComputedStyle(el).visibility === 'visible' && el.getClientRects().length).map((el) => el.id || el.className);
       return { boxes, modal: { opacity: modal.opacity, transform: modal.transform, background: modal.backgroundColor }, visible };
     }));
-    await page.context().close();
   });
 }
 
@@ -51,5 +50,4 @@ test('consultation print is unchanged', async () => {
     document.getElementById('print-consultation-btn').click();
     return html.replace(/\r\n/g, '\n');
   }));
-  await page.context().close();
 });

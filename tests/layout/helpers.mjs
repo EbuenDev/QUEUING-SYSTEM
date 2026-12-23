@@ -1,7 +1,9 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { dirname, resolve } from 'node:path';
+import { test as nodeTest } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
@@ -13,6 +15,20 @@ export const SIZES = [
   { width: 360, height: 740 }, { width: 390, height: 812 }, { width: 768, height: 1024 }, { width: 1024, height: 768 },
   { width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }, { width: 812, height: 375 },
 ];
+
+// Closes the pages a test opened as soon as it ends. Open pages keep asking the server for updates
+// every second, which slows every test after them.
+const openContexts = new AsyncLocalStorage();
+export function test(name, ...rest) {
+  const run = rest.pop();
+  nodeTest(name, ...rest, (t) => openContexts.run([], async () => {
+    try {
+      await run(t);
+    } finally {
+      await Promise.all(openContexts.getStore().map((context) => context.close()));
+    }
+  }));
+}
 
 async function freePort() {
   return new Promise((done) => {
@@ -71,6 +87,7 @@ async function fromCdnCache(route) {
 export async function openStaff(app, options) {
   const { page: name, width, height = 812, scenario = 'normal', section, signedIn = true, touch = false, blockCdn = false } = options;
   const context = await app.browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, timezoneId: 'Asia/Manila' });
+  openContexts.getStore()?.push(context);
   await context.addCookies([{ name: 'scenario', value: scenario, url: app.baseUrl }]);
   // Videos are never needed, and the icon and chart CDNs can be cut off to act like a clinic with no internet.
   await context.route(/youtube\.com|ytimg\.com/, (route) => route.abort());
@@ -95,8 +112,6 @@ export async function openStaff(app, options) {
   // `state` is the global in app.js. Wait until the first answer has been stored, then let it draw.
   await page.waitForFunction((total) => state.patients.length === total, PATIENTS[scenario]);
   await page.waitForTimeout(150);
-  // The alert shows for 10 seconds after sign-in. It has its own test, so do not let it cover others.
-  await page.evaluate(() => document.getElementById('admin-notification')?.classList.remove('visible'));
   if (section) await openSection(page, section);
   return page;
 }
@@ -130,6 +145,10 @@ export async function postsFrom(page, act) {
 // Lists what a person could not read, reach or tap. Pass scopes to check only parts of the page.
 export async function layoutProblems(page, scopes = null) {
   return page.evaluate((scopeList) => {
+    // The new patient alert covers things for 10 seconds on purpose, and has its own test.
+    const alertBox = document.getElementById('admin-notification');
+    if (alertBox) alertBox.style.display = 'none';
+
     const problems = [];
     const name = (el) => {
       const text = (el.getAttribute('aria-label') || el.textContent || el.placeholder || '').trim().replace(/\s+/g, ' ').slice(0, 30);
@@ -166,6 +185,7 @@ export async function layoutProblems(page, scopes = null) {
       if (!top || !(el.contains(top) || top.contains(el))) problems.push(`covered by ${top ? name(top) : 'the window edge'}: ${name(el)}`);
     }
     window.scrollTo(0, 0);
+    if (alertBox) alertBox.style.display = '';
     return problems;
   }, scopes);
 }

@@ -267,7 +267,9 @@ textarea:focus {
   display: block;
 }
 
+/* Each detail gets its own line. */
 .queue-item small {
+  display: block;
   color: #5780a4;
 }
 

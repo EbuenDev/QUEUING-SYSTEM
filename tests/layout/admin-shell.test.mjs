@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { after, before, describe, test } from 'node:test';
-import { layoutProblems, openStaff, startApp } from './helpers.mjs';
+import { after, before, describe } from 'node:test';
+import { layoutProblems, openStaff, startApp, test } from './helpers.mjs';
 
 const WIDTHS = [360, 390, 768, 1024, 1280, 1440, 1920];
 const PAGES = ['dashboard', 'queue', 'records', 'followup', 'video', 'history', 'yakap-prescription', 'about'];
@@ -15,7 +15,7 @@ const visibleLabels = (page) => page.locator('#staff-nav button').evaluateAll((b
 const isOpen = (page) => page.locator('.admin-sidebar').evaluate((el) => el.classList.contains('is-more-open'));
 const box = (page, selector) => page.locator(selector).boundingBox();
 
-describe('admin shell', { concurrency: 4 }, () => {
+describe('admin shell', { concurrency: 3 }, () => {
   for (const width of WIDTHS) {
     test(`shell and sign-in fit at ${width}`, async () => {
       const signedOut = await openStaff(app, { page: 'admin', width, signedIn: false });
