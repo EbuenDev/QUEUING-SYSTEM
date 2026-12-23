@@ -72,3 +72,18 @@ export async function openSection(page, section) {
 export async function parentTag(page, selector) {
   return page.locator(selector).evaluate((el) => el.parentElement.tagName);
 }
+
+// Runs act() and returns the change requests it caused. Background reads are left out.
+export async function postsFrom(page, act) {
+  const posts = [];
+  const listen = (request) => {
+    if (request.method() !== 'POST' || !request.url().includes('api_postgres.php')) return;
+    const body = request.postDataJSON();
+    if (!/^(poll|get)-/.test(body.action) && body.action !== 'mark-messages-read') posts.push(body);
+  };
+  page.on('request', listen);
+  await act();
+  await page.waitForTimeout(400);
+  page.off('request', listen);
+  return posts;
+}
