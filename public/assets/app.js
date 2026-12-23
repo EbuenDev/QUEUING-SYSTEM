@@ -798,6 +798,7 @@ async function postAction(action, payload = {}) {
       checkForNewPatients();
       await fetchState();
     }
+    return data;
   } catch (error) {
     console.error('Unable to update queue state', error);
   }
@@ -1238,32 +1239,32 @@ function renderWaitingRoomDisplay() {
 
   // Render current serving
   if (servingPatient) {
-    currentServing.innerHTML = `<span class="queue-number">#${servingPatient.queueNumber}</span><span class="patient-name">${escapeHtml(servingPatient.name)}</span>`;
+    currentServing.innerHTML = `<span class="patient-name">${escapeHtml(servingPatient.name)}</span>`;
     currentServingMessage.textContent = 'Please proceed to the doctor';
   } else if (state.patients.length > 0) {
-    currentServing.innerHTML = '<span class="queue-number">---</span><span class="patient-name">Waiting</span>';
+    currentServing.innerHTML = '<span class="patient-name">Waiting</span>';
     currentServingMessage.textContent = 'Please wait for your turn';
   } else {
-    currentServing.innerHTML = '<span class="queue-number">---</span><span class="patient-name">No patient</span>';
+    currentServing.innerHTML = '<span class="patient-name">No patient</span>';
     currentServingMessage.textContent = 'Waiting for the first patient';
   }
 
   // Render next patient
   if (nextPatientEntry) {
-    nextPatient.innerHTML = `<span class="queue-number">#${nextPatientEntry.queueNumber}</span><span class="patient-name">${escapeHtml(nextPatientEntry.name)}</span>`;
+    nextPatient.innerHTML = `<span class="patient-name">${escapeHtml(nextPatientEntry.name)}</span>`;
   } else {
-    nextPatient.innerHTML = '<span class="queue-number">---</span><span class="patient-name">No patient</span>';
+    nextPatient.innerHTML = '<span class="patient-name">No patient</span>';
   }
 
   // Render queue count
   queueCount.textContent = `${getWaitingPatients().length} patients`;
 
-  // Render waiting list (queue numbers and names for waiting room)
+  // Render waiting list (names only: staff reorder the queue, so numbers would look out of order here)
   if (getWaitingPatients().length === 0) {
     waitingList.innerHTML = '<li class="empty">No patients currently waiting</li>';
   } else {
     waitingList.innerHTML = getWaitingPatients()
-      .map((patient) => `<li><span class="queue-number">#${patient.queueNumber}</span><span class="patient-name">${escapeHtml(patient.name)}</span></li>`)
+      .map((patient) => `<li><span class="patient-name">${escapeHtml(patient.name)}</span></li>`)
       .join('');
   }
 
@@ -1275,7 +1276,7 @@ function renderWaitingRoomDisplay() {
     } else {
       followUpSection.hidden = false;
       followUpList.innerHTML = followUpPatients
-        .map((patient) => `<li><span class="queue-number">#${patient.queueNumber}</span><span class="patient-name">${escapeHtml(patient.name)}</span></li>`)
+        .map((patient) => `<li><span class="patient-name">${escapeHtml(patient.name)}</span></li>`)
         .join('');
     }
   }
@@ -1757,25 +1758,25 @@ function renderAdminQueue() {
             <td class="col-drag" title="Drag to prioritize">
               <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             </td>
-            <td class="col-qnum">
+            <td class="col-qnum" data-label="Queue No.">
               #${patient.queueNumber}
               ${isFirstWaiting ? '<span class="urgent-next-tag" title="Next in line for doctor"><i class="fa-solid fa-bolt"></i> Next</span>' : ''}
             </td>
-            <td class="col-name">
+            <td class="col-name" data-label="Patient">
               <div class="patient-name-wrap">
                 <span class="patient-name-main">${escapeHtml(patient.name)}</span>
                 ${patient.philHealthId ? `<small class="patient-ph-sub">PH: ${escapeHtml(patient.philHealthId)}</small>` : ''}
               </div>
             </td>
-            <td class="col-priority"><span class="mockup-badge badge-priority type-${patientType}">${patientTypeLabel(patientType)}</span></td>
-            <td class="col-status"><span class="mockup-badge badge-status-${patient.status}"><i class="fa-regular fa-clock"></i> ${patient.status === 'waiting' ? 'Waiting' : patient.status}</span></td>
+            <td class="col-priority" data-label="Priority"><span class="mockup-badge badge-priority type-${patientType}">${patientTypeLabel(patientType)}</span></td>
+            <td class="col-status" data-label="Status"><span class="mockup-badge badge-status-${patient.status}"><i class="fa-regular fa-clock"></i> ${patient.status === 'waiting' ? 'Waiting' : patient.status}</span></td>
             <td class="col-action">
               <div class="mockup-table-actions">
-                ${isWaiting && !isFirstWaiting ? `<button class="mockup-tbl-btn btn-tbl-prioritize" data-action="prioritize" data-id="${patient.id}" title="Prioritize / Move to Top for Urgent Consultation"><i class="fa-solid fa-angles-up"></i></button>` : ''}
-                <button class="mockup-tbl-btn btn-tbl-edit" data-action="edit" data-id="${patient.id}" title="Edit Patient Details"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="mockup-tbl-btn btn-tbl-serve" data-action="${isCurrentPatient ? 'finish' : 'serve'}" data-id="${patient.id}" title="${isCurrentPatient ? 'Done' : 'Serve'}">${isCurrentPatient ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-play"></i>'}</button>
-                <button class="mockup-tbl-btn btn-tbl-skip" data-action="skip" data-id="${patient.id}" title="Skip"><i class="fa-solid fa-angles-right"></i></button>
-                <button class="mockup-tbl-btn btn-tbl-delete" data-action="delete" data-id="${patient.id}" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                ${isWaiting && !isFirstWaiting ? `<button class="mockup-tbl-btn btn-tbl-prioritize" data-action="prioritize" data-id="${patient.id}" title="Prioritize / Move to Top for Urgent Consultation" aria-label="Prioritize / Move to Top for Urgent Consultation"><i class="fa-solid fa-angles-up"></i></button>` : ''}
+                <button class="mockup-tbl-btn btn-tbl-edit" data-action="edit" data-id="${patient.id}" title="Edit Patient Details" aria-label="Edit Patient Details"><i class="fa-solid fa-pen-to-square"></i></button>
+                <button class="mockup-tbl-btn btn-tbl-serve" data-action="${isCurrentPatient ? 'finish' : 'serve'}" data-id="${patient.id}" title="${isCurrentPatient ? 'Done' : 'Serve'}" aria-label="${isCurrentPatient ? 'Done' : 'Serve'}">${isCurrentPatient ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-play"></i>'}</button>
+                <button class="mockup-tbl-btn btn-tbl-skip" data-action="skip" data-id="${patient.id}" title="Skip" aria-label="Skip"><i class="fa-solid fa-angles-right"></i></button>
+                <button class="mockup-tbl-btn btn-tbl-delete" data-action="delete" data-id="${patient.id}" title="Delete" aria-label="Delete"><i class="fa-solid fa-trash-can"></i></button>
               </div>
             </td>
           </tr>
@@ -2594,6 +2595,7 @@ async function handleVideoSaveAndBroadcast(forcePlay = false) {
       playlistTitle,
       isEnabled
     });
+    if (!res?.success) throw new Error(res?.message || 'Failed to save the video. Check the connection and try again.');
 
     // Broadcast video command immediately to waiting room displays
     broadcastVideoCommand(isEnabled ? 'play' : 'stop');
@@ -2618,7 +2620,7 @@ async function handleVideoSaveAndBroadcast(forcePlay = false) {
     }
   } catch (err) {
     console.error('Error saving video config:', err);
-    alert('Failed to save video configuration. Please check the URL.');
+    alert(err.message);
     if (saveBtn) {
       saveBtn.disabled = false;
       saveBtn.innerHTML = originalSave;
@@ -2942,12 +2944,12 @@ async function loadPlaylistLibrary() {
               ${isPlaying ? 'Stop' : 'Play'}
             </button>
             <button class="btn btn-secondary" type="button"
-                    data-library-action="open"
+                    data-library-action="open" aria-label="Open on YouTube"
                     data-playlist-url="${escapeHtml(item.playlistUrl)}">
               <i class="fa-brands fa-youtube"></i>
             </button>
             <button class="btn btn-danger" type="button"
-                    data-library-action="delete"
+                    data-library-action="delete" aria-label="Delete playlist"
                     data-library-id="${item.id}"
                     data-playlist-title="${escapeHtml(item.playlistTitle)}">
               <i class="fa-solid fa-trash-can"></i>
@@ -4707,7 +4709,7 @@ function isYoutubePlaylistId(id) {
   if (!id || typeof id !== 'string') return false;
   const clean = id.trim();
   if (clean.startsWith('video:')) return false;
-  return /^(VL)?(PL|UU|LL|FL|RD|OL|TL)[a-zA-Z0-9_-]+$/i.test(clean) || (clean.length > 20 && !clean.includes(',') && !clean.includes('?'));
+  return /^(VL)?(PL|UU|LL|FL|RD|OL|TL)[a-zA-Z0-9_-]+$/i.test(clean) || (clean.length > 20 && !/[,?/]/.test(clean));
 }
 
 function parseMediaConfig(mediaId, mediaUrl = '') {
@@ -4723,7 +4725,7 @@ function parseMediaConfig(mediaId, mediaUrl = '') {
   // Strip iframe embed wrapper if pasted
   const iframeMatch = text.match(/<iframe.*?src=["']([^"']+)["']/i) || url.match(/<iframe.*?src=["']([^"']+)["']/i);
   if (iframeMatch) {
-    url = iframeMatch[1];
+    url = iframeMatch[1].replace(/&amp;/g, '&');
     if (!text.startsWith('http') && !text.startsWith('video:')) text = url;
   }
 
@@ -4781,12 +4783,16 @@ function parseMediaConfig(mediaId, mediaUrl = '') {
     videoId = text;
   }
 
+  // Share links that carry the real link inside them
+  const innerLink = url.match(/youtube\.com\/(?:attribution_link|redirect)\?(?:.*&)?(?:u|q)=([^&]+)/i);
+  if (innerLink) url = decodeURIComponent(innerLink[1]);
+
   // 2. Fallback to URL if videoId or listId is missing
   if (url) {
     if (!videoId) {
       const vMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/) ||
                      url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/) ||
-                     url.match(/\/(?:live|shorts|embed)\/([a-zA-Z0-9_-]{11})/);
+                     url.match(/\/(?:live|shorts|embed|v|e|vi|watch)\/(?!videoseries|live_stream)([a-zA-Z0-9_-]{11})/);
       if (vMatch) videoId = vMatch[1];
     }
     if (!listId) {
@@ -4988,7 +4994,7 @@ function advancePlaylistNext() {
   let handled = false;
 
   // Single video loop handler (e.g. 2-hour long video)
-  if ((!currentTrackList || currentTrackList.length <= 1) && youtubePlayer) {
+  if (currentTrackList.length === 1 && youtubePlayer) {
     try {
       if (typeof youtubePlayer.seekTo === 'function') {
         youtubePlayer.seekTo(0);
@@ -5040,14 +5046,14 @@ function advancePlaylistNext() {
       }
     }
   }
-  postToPlayerIframe('nextVideo');
+  if (!handled) postToPlayerIframe('nextVideo');
 }
 
 function advancePlaylistPrev() {
   let handled = false;
 
   // Single video rewind (e.g. 2-hour long video)
-  if ((!currentTrackList || currentTrackList.length <= 1) && youtubePlayer) {
+  if (currentTrackList.length === 1 && youtubePlayer) {
     try {
       if (typeof youtubePlayer.seekTo === 'function') {
         youtubePlayer.seekTo(0);
@@ -5099,8 +5105,8 @@ function advancePlaylistPrev() {
       }
     }
   }
-  postToPlayerIframe('previousVideo');
-  postToPlayerIframe('prevVideo');
+  if (!handled) postToPlayerIframe('previousVideo');
+  if (!handled) postToPlayerIframe('prevVideo');
 }
 
 function stopYouTubePlayer() {
@@ -5209,6 +5215,7 @@ function handleRemoteVideoCommand(command, videoConfig = null) {
 }
 
 let consecutiveVideoErrors = 0;
+let videoFailed = false;
 
 function initYouTubePlayer(forcePlay = false) {
   const videoConfig = state.videoConfig;
@@ -5238,10 +5245,13 @@ function initYouTubePlayer(forcePlay = false) {
   const activeVideoTag = document.getElementById('html5-video-player');
   if (currentLoadedPlaylistId === cleanId && currentPlaylistEnabled === true && !forcePlay && (youtubePlayer || activeVideoTag)) {
     const playerEl = document.getElementById('youtube-player') || activeVideoTag;
-    if (playerEl) playerEl.style.display = '';
-    if (placeholder) placeholder.hidden = true;
+    if (playerEl) playerEl.style.display = videoFailed ? 'none' : '';
+    if (placeholder) placeholder.hidden = !videoFailed;
     return;
   }
+
+  consecutiveVideoErrors = 0;
+  videoFailed = false;
 
   // --- Case A: Direct Video File (.mp4, .webm, etc.) ---
   if (parsed.isDirectVideo) {
@@ -5401,11 +5411,12 @@ function onPlayerStateChange(event) {
   // YT.PlayerState.PLAYING = 1
   if (event.data === 1) {
     consecutiveVideoErrors = 0;
+    videoFailed = false;
   }
   // YT.PlayerState.ENDED = 0
   if (event.data === 0) {
     // For single videos (including 2-hour videos), loop seamlessly back to beginning
-    if (!currentTrackList || currentTrackList.length <= 1) {
+    if (currentTrackList.length === 1) {
       console.log('Single video ended, looping back to start...');
       try {
         if (youtubePlayer && typeof youtubePlayer.seekTo === 'function') {
@@ -5424,48 +5435,32 @@ function onPlayerError(event) {
   console.warn('YouTube player error code:', event.data);
   consecutiveVideoErrors++;
 
-  const cleanId = (state.videoConfig && state.videoConfig.playlistId || '').trim();
-  const parsed = parseMediaConfig(cleanId, (state.videoConfig && state.videoConfig.playlistUrl) || '');
-
-  // If this is a single video (e.g. 2-hour video) and YT API errored (e.g. 101/150 embed restriction or sandbox issue),
-  // fallback to direct iframe embed so waiting room display never breaks!
-  if (!parsed.listId && parsed.videoId && consecutiveVideoErrors <= 3) {
-    console.log('Single video API error encountered. Falling back to direct iframe embed...');
-    const container = document.getElementById('youtube-player-container');
-    if (container) {
-      const embedUrl = buildYouTubeEmbedUrl(parsed.videoId, { autoplay: 1, controls: 1, playlistUrl: state.videoConfig?.playlistUrl });
-      container.innerHTML = `<iframe id="youtube-player" src="${embedUrl}" style="width:100%;height:100%;border:0;border-radius:8px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-      return;
-    }
-  }
-
-  // Auto-recovery for playlists: advance to next track
-  if (consecutiveVideoErrors < 25 && parsed.listId) {
-    console.log(`Unplayable track encountered (Error ${event.data}). Auto-skipping to next track in playlist...`);
-    setTimeout(() => {
-      advancePlaylistNext();
-      setTimeout(() => {
-        try {
-          if (youtubePlayer && typeof youtubePlayer.playVideo === 'function') {
-            youtubePlayer.playVideo();
-          }
-        } catch (e) {}
-        postToPlayerIframe('playVideo');
-      }, 300);
-    }, 250);
+  // Skip a video that cannot play, until every video had a turn. YouTube runs its own playlists, so their length is unknown.
+  if (consecutiveVideoErrors < (currentTrackList.length || 25)) {
+    advancePlaylistNext();
     return;
   }
 
-  // If every video in the playlist failed:
-  console.warn('All videos in playlist failed or playlist is private.');
+  videoFailed = true;
   const placeholder = document.getElementById('youtube-placeholder');
   const placeholderText = document.querySelector('.placeholder-text');
-  if (placeholder) {
-    placeholder.hidden = false;
-    if (placeholderText) {
-      placeholderText.textContent = 'Playlist or video unavailable. Please verify YouTube privacy is set to Public/Unlisted.';
+  if (placeholder) placeholder.hidden = false;
+  if (placeholderText) placeholderText.textContent = videoErrorMessage(event.data);
+  const playerEl = document.getElementById('youtube-player');
+  if (playerEl) playerEl.style.display = 'none';
+}
+
+function videoErrorMessage(code) {
+  if (code === 100) return 'This video was removed or private. Please choose another one.';
+  if (code === 101 || code === 150) {
+    // YouTube refuses many music and TV videos on pages opened by IP address, but plays them on pages opened by name.
+    const { hostname, port } = window.location;
+    if (/^[\d.]+$|:/.test(hostname)) {
+      return `YouTube blocks this video on pages opened by IP address. Open this screen with the computer name instead: http://COMPUTER-NAME${port ? `:${port}` : ''}`;
     }
+    return 'The owner of this video only allows it on YouTube. Please choose another one.';
   }
+  return `This video cannot be played (YouTube error ${code}).`;
 }
 
 // Update YouTube player when video config changes
@@ -5694,6 +5689,9 @@ function updateConsultationChart() {
       }
     });
   }
+
+  // The chart library comes from the internet. Without it, skip the chart so the rest of the page works.
+  if (typeof Chart === 'undefined') return;
 
   // Destroy existing chart if it exists
   if (consultationChart) {
@@ -6652,17 +6650,17 @@ function renderAdminPrescriptions() {
             <img src="${pngUrl}" alt="Rx PNG" class="yakap-table-thumb" />
           </div>
         </td>
-        <td><strong class="mono-code" style="font-family: monospace; color: #1e40af;">${escapeHtml(rx.rxNumber)}</strong></td>
-        <td>
+        <td data-label="Rx Number"><strong class="mono-code" style="font-family: monospace; color: #1e40af;">${escapeHtml(rx.rxNumber)}</strong></td>
+        <td data-label="Patient">
           <strong>${escapeHtml(rx.patientName)}</strong>
           ${rx.clinicalNotes ? `<br><small class="text-muted">${escapeHtml(rx.clinicalNotes)}</small>` : ''}
         </td>
-        <td>
+        <td data-label="Queue #">
           ${rx.queueNumber ? `<span class="badge queue-num-badge">#${rx.queueNumber}</span>` : '<span class="text-muted">—</span>'}
         </td>
-        <td><small class="time-stamp">${formatDateTimeDisplay(rx.createdAt)}</small></td>
-        <td><span class="doctor-badge"><i class="fa-solid fa-user-doctor"></i> ${escapeHtml(rx.doctorName || 'Doctor')}</span></td>
-        <td>
+        <td data-label="Uploaded"><small class="time-stamp">${formatDateTimeDisplay(rx.createdAt)}</small></td>
+        <td data-label="Doctor"><span class="doctor-badge"><i class="fa-solid fa-user-doctor"></i> ${escapeHtml(rx.doctorName || 'Doctor')}</span></td>
+        <td data-label="Status">
           <span class="status-badge ${isPrinted ? 'printed' : 'pending'}">
             <i class="fa-solid ${isPrinted ? 'fa-circle-check' : 'fa-clock'}"></i>
             ${isPrinted ? 'Printed' : 'Pending Print'}
@@ -6670,14 +6668,14 @@ function renderAdminPrescriptions() {
           ${rx.printedAt ? `<br><small class="text-muted" style="font-size: 0.72rem;">Printed at ${formatTimeOnly(rx.printedAt)}</small>` : ''}
         </td>
         <td>
-          <div style="display: flex; gap: 6px; align-items: center;">
+          <div class="rx-actions">
             <button type="button" class="btn-print-half-a4" data-rx-id="${rx.id}" title="Print in Landscape Mode Half of an A4 Paper">
               <i class="fa-solid fa-print"></i> Print (Half A4)
             </button>
-            <button type="button" class="action-btn-sm btn-view-rx-png" data-rx-id="${rx.id}" title="View Full PNG">
+            <button type="button" class="action-btn-sm btn-view-rx-png" data-rx-id="${rx.id}" title="View Full PNG" aria-label="View Full PNG">
               <i class="fa-solid fa-eye"></i>
             </button>
-            <button type="button" class="action-btn-sm danger btn-delete-rx" data-rx-id="${rx.id}" title="Delete Prescription">
+            <button type="button" class="action-btn-sm danger btn-delete-rx" data-rx-id="${rx.id}" title="Delete Prescription" aria-label="Delete Prescription">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>

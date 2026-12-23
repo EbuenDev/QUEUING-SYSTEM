@@ -1,0 +1,163 @@
+{
+  "single": {
+    "boxes": {
+      "#yakap-printable-a4": {
+        "box": [
+          0,
+          0,
+          1123,
+          794
+        ],
+        "border": "0px none rgb(22, 50, 79)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      },
+      ".yakap-a4-half-left": {
+        "box": [
+          23,
+          15,
+          529,
+          763
+        ],
+        "border": "0px none rgb(22, 50, 79)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      },
+      "#yakap-print-png-img": {
+        "box": [
+          35,
+          31,
+          504,
+          731
+        ],
+        "border": "0px none rgb(22, 50, 79)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      },
+      "#yakap-right-duplicate-frame": {
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": "1px dashed rgb(96, 165, 250)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      },
+      "#yakap-print-png-img-copy": {
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "border": "0px none rgb(22, 50, 79)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      }
+    },
+    "modal": {
+      "opacity": "1",
+      "transform": "none",
+      "background": "rgb(255, 255, 255)"
+    },
+    "visible": [
+      "yakap-half-a4-print-modal",
+      "yakap-print-dialog",
+      "yakap-print-body",
+      "yakap-printable-a4",
+      "yakap-a4-half-left",
+      "yakap-rx-dashed-frame",
+      "yakap-print-png-img",
+      "yakap-a4-half-right"
+    ]
+  },
+  "dual": {
+    "boxes": {
+      "#yakap-printable-a4": {
+        "box": [
+          0,
+          0,
+          1123,
+          794
+        ],
+        "border": "0px none rgb(22, 50, 79)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      },
+      ".yakap-a4-half-left": {
+        "box": [
+          23,
+          15,
+          529,
+          763
+        ],
+        "border": "0px none rgb(22, 50, 79)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      },
+      "#yakap-print-png-img": {
+        "box": [
+          35,
+          31,
+          504,
+          731
+        ],
+        "border": "0px none rgb(22, 50, 79)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      },
+      "#yakap-right-duplicate-frame": {
+        "box": [
+          571,
+          19,
+          529,
+          756
+        ],
+        "border": "1px dashed rgb(96, 165, 250)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      },
+      "#yakap-print-png-img-copy": {
+        "box": [
+          583,
+          31,
+          504,
+          731
+        ],
+        "border": "0px none rgb(22, 50, 79)",
+        "opacity": "1",
+        "transform": "none",
+        "visibility": "visible"
+      }
+    },
+    "modal": {
+      "opacity": "1",
+      "transform": "none",
+      "background": "rgb(255, 255, 255)"
+    },
+    "visible": [
+      "yakap-half-a4-print-modal",
+      "yakap-print-dialog",
+      "yakap-print-body",
+      "yakap-printable-a4",
+      "yakap-a4-half-left",
+      "yakap-rx-dashed-frame",
+      "yakap-print-png-img",
+      "yakap-a4-half-right",
+      "yakap-right-duplicate-frame",
+      "yakap-print-png-img-copy"
+    ]
+  },
+  "consultation": "<!doctype html>\n    <html>\n      <head>\n        <meta charset=\"UTF-8\" />\n        <title>Consultation History Print</title>\n        <style>\n          body { font-family: Arial, sans-serif; margin: 24px; color: #18324b; }\n          h1 { margin-bottom: 8px; }\n          table { width: 100%; border-collapse: collapse; margin-top: 16px; }\n          th, td { border: 1px solid #d3e0ee; padding: 10px; text-align: left; vertical-align: top; }\n          th { background: #e8f1ff; }\n          .subtitle { color: #5f7794; margin-bottom: 10px; }\n        </style>\n      </head>\n      <body>\n        <h1>Consultation History</h1>\n        <div class=\"subtitle\">RHU II Patient Report</div>\n        <table>\n          <thead>\n            <tr>\n              <th>Patient</th>\n              <th>Date & Time</th>\n              <th>PhilHealth ID</th>\n              <th>ICD Code</th>\n              <th>Consultation Details</th>\n            </tr>\n          </thead>\n          <tbody>\n            \n          <tr>\n            <td>#8 — Carlo Demo Mendoza</td>\n            <td>2026-11-02 03:04:05</td>\n            <td>00-000000007-0</td>\n            <td>J00</td>\n            <td>Sample notes for layout check only</td>\n          </tr>\n        \n          <tr>\n            <td>#7 — Liza Test Fernandez</td>\n            <td>2026-11-02 03:04:05</td>\n            <td>00-000000006-0</td>\n            <td>J00</td>\n            <td>Sample notes for layout check only</td>\n          </tr>\n        \n          <tr>\n            <td>#6 — Pedro Sample Bautista</td>\n            <td>2026-11-02 03:04:05</td>\n            <td>00-000000005-0</td>\n            <td>J00</td>\n            <td>Sample notes for layout check only</td>\n          </tr>\n        \n          <tr>\n            <td>#5 — Ana Demo Reyes</td>\n            <td>2026-11-02 03:04:05</td>\n            <td>00-000000004-0</td>\n            <td>J00</td>\n            <td>Sample notes for layout check only</td>\n          </tr>\n        \n          <tr>\n            <td>#4 — Juan Test Villanueva</td>\n            <td>2026-11-02 03:04:05</td>\n            <td>00-000000003-0</td>\n            <td>J00</td>\n            <td>Sample notes for layout check only</td>\n          </tr>\n        \n          <tr>\n            <td>#3 — Maria Example Dela Cruz-Santos</td>\n            <td>2026-11-02 03:04:05</td>\n            <td>00-000000002-0</td>\n            <td>J00</td>\n            <td>Sample notes for layout check only</td>\n          </tr>\n        \n          <tr>\n            <td>#2 — Sample Patient Two</td>\n            <td>2026-11-02 03:04:05</td>\n            <td>00-000000001-0</td>\n            <td>J00</td>\n            <td>Sample notes for layout check only</td>\n          </tr>\n        \n          <tr>\n            <td>#1 — Sample Patient One</td>\n            <td>2026-11-02 03:04:05</td>\n            <td>00-000000000-0</td>\n            <td>J00</td>\n            <td>Sample notes for layout check only</td>\n          </tr>\n        \n          </tbody>\n        </table>\n      </body>\n    </html>"
+}

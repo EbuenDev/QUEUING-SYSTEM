@@ -39,3 +39,6 @@ data/
 # Uploaded prescriptions
 public/uploads/prescriptions/
 uploads/prescriptions/
+
+# Test dependencies
+node_modules/

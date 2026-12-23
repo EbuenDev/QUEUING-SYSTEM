@@ -1,0 +1,11 @@
+{
+  "name": "rhu-queue-layout-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

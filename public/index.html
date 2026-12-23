@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>RHU II Patient Queue - Waiting Room</title>
-    <link rel="stylesheet" href="assets/styles.css?v=5.2" />
+    <link rel="stylesheet" href="assets/styles.css?v=5.3" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="icon" type="image/png" href="assets/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="assets/favicon-16x16.png" sizes="16x16" />
@@ -33,13 +33,13 @@
       <section class="queue-column">
         <div class="queue-card now-serving-card">
           <div class="card-label">NOW SERVING</div>
-          <div id="current-serving" class="queue-number">---</div>
+          <div id="current-serving" class="queue-number"></div>
           <div id="current-serving-message" class="queue-message">Please wait for the first patient</div>
         </div>
 
         <div class="queue-card next-patient-card">
           <div class="card-label">NEXT PATIENT</div>
-          <div id="next-patient" class="queue-number">---</div>
+          <div id="next-patient" class="queue-number"></div>
         </div>
 
         <div class="queue-card waiting-list-card">
@@ -80,6 +80,6 @@
       </section>
     </main>
 
-    <script src="assets/app.js?v=6.4"></script>
+    <script src="assets/app.js?v=6.8"></script>
   </body>
 </html>
