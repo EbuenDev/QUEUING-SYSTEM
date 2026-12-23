@@ -66,6 +66,13 @@ describe('admin actions', { concurrency: 3 }, () => {
     assert.deepEqual(posts, [{ action: 'reorder-queue', patientIds: ['p0', 'p3', 'p1', 'p2', 'p4', 'p5', 'p6', 'p7'] }]);
   });
 
+  test('dragging saves the new order without internet, when the chart library is missing', async () => {
+    const page = await openStaff(app, { page: 'admin', width: 1440, height: 900, section: 'queue', blockCdn: true });
+    const posts = await postsFrom(page, () =>
+      page.dragAndDrop('#patient-list tr[data-id="p3"]', '#patient-list tr[data-id="p1"]', { sourcePosition: { x: 12, y: 12 }, targetPosition: { x: 12, y: 4 } }));
+    assert.deepEqual(posts.map((post) => post.action), ['reorder-queue']);
+  });
+
   // app.js returns early for buttons without data-action, so these two never worked on the admin page.
   for (const action of ['call-followup', 'ready-for-doctor']) {
     test(`follow-up ${action} sends the patient`, { todo: 'broken before the layout rebuild' }, async () => {

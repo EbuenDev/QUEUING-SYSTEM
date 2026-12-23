@@ -2720,6 +2720,26 @@ body.waiting-room {
   border: none;
 }
 
+/* The waiting room shows names only, so the name is the big text in every card. */
+body.waiting-room .patient-name {
+  margin: 0;
+  color: white;
+  font-size: clamp(1.25rem, 1.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+body.waiting-room .now-serving-card .patient-name {
+  font-size: clamp(1.75rem, 2.4vw, 3rem);
+  font-weight: 800;
+}
+
+body.waiting-room .next-patient-card .patient-name {
+  font-size: clamp(1.5rem, 2vw, 2.5rem);
+  font-weight: 800;
+}
+
 .waiting-room-footer {
   padding: 16px 32px;
   background: linear-gradient(135deg, #1e293b, #0f172a);

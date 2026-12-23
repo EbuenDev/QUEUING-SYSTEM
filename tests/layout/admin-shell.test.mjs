@@ -129,7 +129,7 @@ describe('admin shell', { concurrency: 3 }, () => {
   test('buttons show only their icon when icons load', async () => {
     const page = await openStaff(app, { page: 'admin', width: 390, section: 'queue' });
     await page.waitForTimeout(500);
-    assert.equal(await page.locator('.btn-tbl-delete').first().evaluate((b) => getComputedStyle(b, '::after').content), 'none');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.btn-tbl-delete'), '::after').content), 'none');
   });
 
   test('new patient alert sits below the phone header', async () => {
