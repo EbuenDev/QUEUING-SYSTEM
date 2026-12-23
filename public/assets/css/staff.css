@@ -1858,12 +1858,6 @@
   margin-top: 6px;
 }
 
-.about-hero-card {
-  border: 0;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0369a1 100%);
-  color: #f8fafc;
-}
-
 .about-hero-content {
   display: flex;
   flex-wrap: wrap;
@@ -1886,12 +1880,13 @@
   height: 64px;
   border-radius: 50%;
   background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+  color: #fff;
   font-size: 1.3rem;
   font-weight: 800;
 }
 
 .about-creator-role {
-  color: #38bdf8;
+  color: #0369a1;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -1904,7 +1899,7 @@
 
 .about-creator-title {
   margin: var(--space-1) 0 0;
-  color: #cbd5e1;
+  color: var(--color-muted);
 }
 
 .about-badges-group {
@@ -1924,9 +1919,9 @@
   font-weight: 600;
 }
 
-.tag-primary { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
-.tag-warning { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-.tag-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+.tag-primary { background: #e0f2fe; color: #0369a1; }
+.tag-warning { background: #fef3c7; color: #92400e; }
+.tag-danger { background: #fee2e2; color: #991b1b; }
 
 .about-grid {
   display: grid;
