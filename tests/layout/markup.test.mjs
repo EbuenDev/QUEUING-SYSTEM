@@ -24,6 +24,7 @@ test('doctor pop-ups are separate blocks', async () => {
 test('admin alert and footer are not inside the logout pop-up', async () => {
   const admin = await openStaff(app, { page: 'admin', width: 1440 });
   for (const selector of ['#admin-notification', '.site-credit']) {
-    assert.equal(await parentTag(admin, selector), 'BODY', selector);
+    assert.equal(await admin.locator(`#logout-confirm-modal ${selector}`).count(), 0, selector);
+    assert.equal(await admin.locator(selector).count(), 1, selector);
   }
 });

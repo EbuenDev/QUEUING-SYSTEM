@@ -82,11 +82,15 @@ export async function openStaff(app, options) {
       sessionStorage.setItem('queue-doctor-auth', 'true');
     });
   }
+  context.setDefaultTimeout(10000);
+  context.setDefaultNavigationTimeout(30000);
   const page = await context.newPage();
-  await page.goto(`${app.baseUrl}/public/${name}.html`);
+  await page.goto(`${app.baseUrl}/public/${name}.html`, { waitUntil: 'domcontentloaded' });
   // `state` is the global in app.js. Wait until the first answer has been stored, then let it draw.
   await page.waitForFunction((total) => state.patients.length === total, PATIENTS[scenario]);
   await page.waitForTimeout(150);
+  // The alert shows for 10 seconds after sign-in. It has its own test, so do not let it cover others.
+  await page.evaluate(() => document.getElementById('admin-notification')?.classList.remove('visible'));
   if (section) await openSection(page, section);
   return page;
 }
@@ -113,4 +117,47 @@ export async function postsFrom(page, act) {
   await page.waitForTimeout(400);
   page.off('request', listen);
   return posts;
+}
+
+// Lists what a person could not read, reach or tap. Pass scopes to check only parts of the page.
+export async function layoutProblems(page, scopes = null) {
+  return page.evaluate((scopeList) => {
+    const problems = [];
+    const name = (el) => {
+      const text = (el.getAttribute('aria-label') || el.textContent || el.placeholder || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+      return `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${el.classList[0] ? `.${el.classList[0]}` : ''} "${text}"`;
+    };
+    const shown = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.getBoundingClientRect().width > 0;
+    // These two boxes scroll sideways on purpose, inside themselves.
+    const scrollsInside = (el) => el.closest('.message-quick-replies, .yakap-print-body');
+
+    const width = document.documentElement.clientWidth;
+    if (!scopeList && document.documentElement.scrollWidth > width) {
+      problems.push(`page is ${document.documentElement.scrollWidth}px wide in a ${width}px window`);
+    }
+    const areas = scopeList ? scopeList.flatMap((s) => [...document.querySelectorAll(s)]) : [document.body];
+    const all = (selector) => areas.flatMap((area) => [...area.querySelectorAll(selector)]).filter(shown);
+
+    for (const el of all('button, a, input, select, textarea, h1, h2, h3, td, li, img')) {
+      if (scrollsInside(el)) continue;
+      const box = el.getBoundingClientRect();
+      if (box.left < -1 || box.right > width + 1) problems.push(`past the edge: ${name(el)}`);
+    }
+    for (const el of all('button, .btn, select')) {
+      const { height } = el.getBoundingClientRect();
+      if (height < 43.5) problems.push(`only ${Math.round(height)}px high: ${name(el)}`);
+    }
+    for (const el of all('input:not([type=checkbox]), select, textarea')) {
+      if (parseFloat(getComputedStyle(el).fontSize) < 16) problems.push(`text under 16px: ${name(el)}`);
+    }
+    for (const el of all('button, a, input, select, textarea')) {
+      if (el.disabled) continue;
+      el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+      const box = el.getBoundingClientRect();
+      const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      if (!top || !(el.contains(top) || top.contains(el))) problems.push(`covered by ${top ? name(top) : 'the window edge'}: ${name(el)}`);
+    }
+    window.scrollTo(0, 0);
+    return problems;
+  }, scopes);
 }
