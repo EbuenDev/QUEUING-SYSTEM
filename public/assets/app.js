@@ -1757,25 +1757,25 @@ function renderAdminQueue() {
             <td class="col-drag" title="Drag to prioritize">
               <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
             </td>
-            <td class="col-qnum">
+            <td class="col-qnum" data-label="Queue No.">
               #${patient.queueNumber}
               ${isFirstWaiting ? '<span class="urgent-next-tag" title="Next in line for doctor"><i class="fa-solid fa-bolt"></i> Next</span>' : ''}
             </td>
-            <td class="col-name">
+            <td class="col-name" data-label="Patient">
               <div class="patient-name-wrap">
                 <span class="patient-name-main">${escapeHtml(patient.name)}</span>
                 ${patient.philHealthId ? `<small class="patient-ph-sub">PH: ${escapeHtml(patient.philHealthId)}</small>` : ''}
               </div>
             </td>
-            <td class="col-priority"><span class="mockup-badge badge-priority type-${patientType}">${patientTypeLabel(patientType)}</span></td>
-            <td class="col-status"><span class="mockup-badge badge-status-${patient.status}"><i class="fa-regular fa-clock"></i> ${patient.status === 'waiting' ? 'Waiting' : patient.status}</span></td>
+            <td class="col-priority" data-label="Priority"><span class="mockup-badge badge-priority type-${patientType}">${patientTypeLabel(patientType)}</span></td>
+            <td class="col-status" data-label="Status"><span class="mockup-badge badge-status-${patient.status}"><i class="fa-regular fa-clock"></i> ${patient.status === 'waiting' ? 'Waiting' : patient.status}</span></td>
             <td class="col-action">
               <div class="mockup-table-actions">
-                ${isWaiting && !isFirstWaiting ? `<button class="mockup-tbl-btn btn-tbl-prioritize" data-action="prioritize" data-id="${patient.id}" title="Prioritize / Move to Top for Urgent Consultation"><i class="fa-solid fa-angles-up"></i></button>` : ''}
-                <button class="mockup-tbl-btn btn-tbl-edit" data-action="edit" data-id="${patient.id}" title="Edit Patient Details"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button class="mockup-tbl-btn btn-tbl-serve" data-action="${isCurrentPatient ? 'finish' : 'serve'}" data-id="${patient.id}" title="${isCurrentPatient ? 'Done' : 'Serve'}">${isCurrentPatient ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-play"></i>'}</button>
-                <button class="mockup-tbl-btn btn-tbl-skip" data-action="skip" data-id="${patient.id}" title="Skip"><i class="fa-solid fa-angles-right"></i></button>
-                <button class="mockup-tbl-btn btn-tbl-delete" data-action="delete" data-id="${patient.id}" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                ${isWaiting && !isFirstWaiting ? `<button class="mockup-tbl-btn btn-tbl-prioritize" data-action="prioritize" data-id="${patient.id}" title="Prioritize / Move to Top for Urgent Consultation" aria-label="Prioritize / Move to Top for Urgent Consultation"><i class="fa-solid fa-angles-up"></i></button>` : ''}
+                <button class="mockup-tbl-btn btn-tbl-edit" data-action="edit" data-id="${patient.id}" title="Edit Patient Details" aria-label="Edit Patient Details"><i class="fa-solid fa-pen-to-square"></i></button>
+                <button class="mockup-tbl-btn btn-tbl-serve" data-action="${isCurrentPatient ? 'finish' : 'serve'}" data-id="${patient.id}" title="${isCurrentPatient ? 'Done' : 'Serve'}" aria-label="${isCurrentPatient ? 'Done' : 'Serve'}">${isCurrentPatient ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-play"></i>'}</button>
+                <button class="mockup-tbl-btn btn-tbl-skip" data-action="skip" data-id="${patient.id}" title="Skip" aria-label="Skip"><i class="fa-solid fa-angles-right"></i></button>
+                <button class="mockup-tbl-btn btn-tbl-delete" data-action="delete" data-id="${patient.id}" title="Delete" aria-label="Delete"><i class="fa-solid fa-trash-can"></i></button>
               </div>
             </td>
           </tr>

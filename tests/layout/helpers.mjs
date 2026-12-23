@@ -8,6 +8,12 @@ import { chromium } from 'playwright-core';
 const here = dirname(fileURLToPath(import.meta.url));
 export const root = resolve(here, '../..');
 
+// Every screen is checked at these sizes. The last one is a phone held sideways.
+export const SIZES = [
+  { width: 360, height: 740 }, { width: 390, height: 812 }, { width: 768, height: 1024 }, { width: 1024, height: 768 },
+  { width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }, { width: 812, height: 375 },
+];
+
 async function freePort() {
   return new Promise((done) => {
     const probe = createServer().listen(0, '127.0.0.1', () => {
@@ -114,7 +120,9 @@ export async function postsFrom(page, act) {
   };
   page.on('request', listen);
   await act();
-  await page.waitForTimeout(400);
+  // Wait for the first request, then a little longer to catch any extra one.
+  for (let i = 0; i < 30 && posts.length === 0; i++) await page.waitForTimeout(100);
+  await page.waitForTimeout(300);
   page.off('request', listen);
   return posts;
 }

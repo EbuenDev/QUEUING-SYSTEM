@@ -684,6 +684,391 @@
   color: #10b981;
 }
 
+/* ---------- Queue ---------- */
+.queue-header-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.queue-header-btn.btn-print { border-color: #bfdbfe; background: #fff; color: #1e40af; }
+.queue-header-btn.btn-print:hover { background: #eff6ff; }
+.queue-header-btn.btn-reset { border-color: #fecaca; background: #fff; color: var(--color-danger); }
+.queue-header-btn.btn-reset:hover { background: #fef2f2; }
+
+.admin-queue-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.admin-queue-dashboard > .card {
+  margin: 0;
+}
+
+.mockup-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.mockup-header-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.card-add-patient .mockup-card-header,
+.card-add-patient:not(.is-open) .mockup-card-header {
+  flex-wrap: nowrap;
+}
+
+#add-patient-toggle {
+  margin-left: auto;
+}
+
+.card-add-patient:not(.is-open) .mockup-card-header {
+  margin-bottom: 0;
+}
+
+.card-add-patient:not(.is-open) .patient-form {
+  display: none;
+}
+
+.is-open #add-patient-toggle i {
+  transform: rotate(180deg);
+}
+
+.mockup-form-row-4 {
+  display: grid;
+  gap: 14px;
+}
+
+.mockup-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mockup-form-actions {
+  margin-top: var(--space-4);
+}
+
+.mockup-btn-add {
+  width: 100%;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.mockup-btn-add:hover {
+  background: var(--color-primary-dark);
+}
+
+.current-patient-mockup-box,
+.next-patient-mockup-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1.5px solid #dbeafe;
+  border-radius: 14px;
+  background: #f0f6ff;
+}
+
+.current-patient-mockup-qnum,
+.next-patient-mockup-qnum {
+  flex-shrink: 0;
+  color: #0f3b82;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.current-patient-mockup-divider,
+.next-patient-mockup-divider {
+  align-self: stretch;
+  width: 1.5px;
+  background: #bfdbfe;
+}
+
+.current-patient-mockup-info,
+.next-patient-mockup-info {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.current-patient-mockup-name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.next-patient-mockup-text { font-weight: 700; }
+.next-patient-mockup-sub { color: var(--color-muted); }
+
+.current-patient-mockup-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mockup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.mockup-badge.badge-serving,
+.mockup-badge.badge-status-serving { background: #bbf7d0; color: #166534; text-transform: uppercase; }
+.mockup-badge.badge-status-follow-up { background: #fef3c7; color: #92400e; }
+.mockup-badge.type-regular { background: #e0edff; color: #1d4ed8; }
+.mockup-badge.type-senior { background: #f3e8ff; color: #7e22ce; }
+.mockup-badge.type-pwd { background: #fef3c7; color: #92400e; text-transform: none; }
+.mockup-badge.type-emergency { background: #fee2e2; color: #b91c1c; }
+
+.mockup-action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: var(--space-4);
+}
+
+.mockup-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.btn-act-next { grid-column: 1 / -1; background: var(--color-primary); }
+.btn-act-next:hover { background: var(--color-primary-dark); }
+.btn-act-recall { border-color: #bfdbfe; background: #e0edff; color: #1d4ed8; }
+.btn-act-recall:hover { background: #d0e4ff; }
+.btn-act-skip { background: var(--color-warning); }
+.btn-act-skip:hover { background: #d97706; }
+.btn-act-finish { background: var(--color-success); }
+.btn-act-finish:hover { background: #15803d; }
+.btn-act-followup { background: #0284c7; }
+.btn-act-followup:hover { background: #0369a1; }
+
+.waiting-list-header {
+  justify-content: space-between;
+}
+
+.waiting-header-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.waiting-header-right {
+  display: flex;
+  flex: 1 1 200px;
+  gap: var(--space-2);
+}
+
+.mockup-search-box {
+  position: relative;
+  flex: 1;
+}
+
+.mockup-search-box i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: #94a3b8;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.mockup-search-box input {
+  padding-left: 40px;
+}
+
+.mockup-filter-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid #dbeafe;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-muted);
+}
+
+.mockup-filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.priority-badge-info {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid #bae6fd;
+  border-radius: 999px;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Waiting list rows stay cards on every screen size, because the list is always in a narrow column. */
+.mockup-table-container {
+  container-type: inline-size;
+}
+
+.mockup-table-row {
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mockup-table-row:hover {
+  background: #f8fafc;
+}
+
+.mockup-table-row .col-action {
+  grid-column: 1 / -1;
+}
+
+.mockup-table-row.is-dragging {
+  outline: 2px dashed #3b82f6;
+  opacity: 0.35;
+}
+
+.col-qnum {
+  color: #0f2b5c;
+  font-weight: 800;
+}
+
+.patient-name-wrap {
+  display: grid;
+}
+
+.patient-name-main { font-weight: 600; }
+.patient-ph-sub { color: var(--color-muted); font-size: 0.75rem; }
+
+.urgent-next-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 2px 6px;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.mockup-table-row .col-drag {
+  display: none;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.drag-handle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #94a3b8;
+  cursor: grab;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mockup-table-row {
+    cursor: grab;
+  }
+
+  .mockup-table-row .col-drag {
+    display: block;
+  }
+
+  .priority-badge-info {
+    display: inline-flex;
+  }
+}
+
+.mockup-table-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--space-1);
+}
+
+.mockup-tbl-btn {
+  flex: 1;
+  max-width: 72px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid;
+  border-radius: 8px;
+}
+
+.btn-tbl-prioritize { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+.btn-tbl-prioritize:hover { background: #b45309; color: #fff; }
+.btn-tbl-edit { border-color: #bfdbfe; background: #eff6ff; color: var(--color-primary); }
+.btn-tbl-edit:hover { background: var(--color-primary); color: #fff; }
+.btn-tbl-serve { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+.btn-tbl-serve:hover { background: #15803d; color: #fff; }
+.btn-tbl-skip { border-color: #fed7aa; background: #fff7ed; color: #c2410c; }
+.btn-tbl-skip:hover { background: #c2410c; color: #fff; }
+.btn-tbl-delete { border-color: #fecaca; background: #fef2f2; color: var(--color-danger); }
+.btn-tbl-delete:hover { background: var(--color-danger); color: #fff; }
+
+.mockup-table-empty {
+  padding: var(--space-5) var(--space-4);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* With enough room, a row's values fit on one line and need no labels. */
+@container (min-width: 380px) {
+  .mockup-table-row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    padding: 10px 14px;
+  }
+
+  .mockup-table-row td[data-label]::before {
+    display: none;
+  }
+
+  .mockup-table-row .col-drag {
+    top: auto;
+    bottom: 18px;
+  }
+}
+
 /* ---------- Tablet: narrow side menu, icon above label ---------- */
 @media (min-width: 768px) {
   :root {
@@ -820,6 +1205,55 @@
 
   .auth-card {
     padding: 36px 34px 30px;
+  }
+
+  /* Queue: current and next side by side, then the form, then the list */
+  .queue-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .queue-header-actions {
+    grid-template-columns: auto auto;
+    flex-shrink: 0;
+    margin-top: 0;
+  }
+
+  .admin-queue-dashboard {
+    grid-template-areas: "current next" "add add" "waiting waiting";
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .card-current-patient { grid-area: current; }
+  .card-next-patient { grid-area: next; }
+  .card-add-patient { grid-area: add; }
+  .card-waiting-list { grid-area: waiting; }
+
+  #add-patient-toggle {
+    display: none;
+  }
+
+  .card-add-patient:not(.is-open) .mockup-card-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .card-add-patient:not(.is-open) .patient-form {
+    display: block;
+  }
+
+  .mockup-form-row-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mockup-form-actions {
+    text-align: right;
+  }
+
+  .mockup-btn-add {
+    width: auto;
   }
 }
 
@@ -1058,5 +1492,13 @@
 
   .admin-notification {
     bottom: 80px;
+  }
+
+  .admin-queue-dashboard {
+    grid-template-areas: "add next" "current waiting";
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: var(--space-5);
   }
 }

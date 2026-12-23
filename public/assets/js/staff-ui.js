@@ -35,6 +35,21 @@ function initMoreMenu() {
   });
 }
 
+// Phones: the Add Patient form starts closed so the queue stays in view. It stays open after adding,
+// so several patients can be added in a row.
+function initAddPatientToggle() {
+  const card = document.querySelector('.card-add-patient');
+  const toggle = document.getElementById('add-patient-toggle');
+  if (!card || !toggle) return;
+
+  toggle.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) document.getElementById('patient-name').focus();
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMoreMenu();
+  initAddPatientToggle();
 });

@@ -312,130 +312,125 @@
               </div>
             </div>
 
-            <!-- Exact 2-Column Clinical Dashboard Grid -->
+            <!-- Phone order. staff.css places the cards on tablets and desktops. -->
             <div class="admin-queue-dashboard">
-              <!-- Left Column: Add Patient & Current Patient -->
-              <div class="admin-queue-col-left">
-                <!-- Card 1: Add Patient -->
-                <div class="card mockup-card card-add-patient">
-                  <div class="mockup-card-header">
-                    <span class="mockup-header-icon blue-circle"><i class="fa-solid fa-plus"></i></span>
-                    <h3 class="mockup-header-title">Add Patient</h3>
-                  </div>
-                  <form id="patient-form" class="patient-form mockup-add-form" method="post" action="">
-                    <div class="mockup-form-row-4">
-                      <div class="mockup-field">
-                        <label for="patient-name">Full Name</label>
-                        <input id="patient-name" name="name" type="text" placeholder="Enter patient full name" required autocomplete="off" />
-                      </div>
-                      <div class="mockup-field">
-                        <label for="patient-philhealth-id">PhilHealth ID</label>
-                        <input id="patient-philhealth-id" name="philHealthId" type="text" placeholder="Enter PhilHealth ID" autocomplete="off" />
-                      </div>
-                      <div class="mockup-field">
-                        <label for="patient-status">Priority</label>
-                        <select id="patient-status" name="patientStatus" aria-label="Priority">
-                          <option value="regular">Regular</option>
-                          <option value="senior">Senior Citizen</option>
-                          <option value="pwd">PWD</option>
-                          <option value="emergency">Emergency</option>
-                        </select>
-                      </div>
-                      <div class="mockup-field">
-                        <label for="philhealth-status">PhilHealth Status</label>
-                        <select id="philhealth-status" name="philHealthStatus" aria-label="PhilHealth Status">
-                          <option value="no-philhealth">No PhilHealth</option>
-                          <option value="registered">Registered</option>
-                          <option value="not-registered">Not Registered</option>
-                          <option value="other-facility">Other Facility</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="mockup-form-actions">
-                      <button type="submit" class="btn mockup-btn-add"><i class="fa-solid fa-plus"></i> Add Patient</button>
-                    </div>
-                  </form>
+              <!-- Card 1: Current Patient -->
+              <div class="card mockup-card card-current-patient">
+                <div class="mockup-card-header">
+                  <span class="mockup-header-icon blue-circle"><i class="fa-solid fa-user"></i></span>
+                  <h3 class="mockup-header-title">Current Patient</h3>
+                  <span id="admin-patient-count" class="pill" style="display:none;">0 patients in queue</span>
                 </div>
 
-                <!-- Card 2: Current Patient -->
-                <div class="card mockup-card card-current-patient">
-                  <div class="mockup-card-header">
-                    <span class="mockup-header-icon blue-circle"><i class="fa-solid fa-user"></i></span>
-                    <h3 class="mockup-header-title">Current Patient</h3>
-                    <span id="admin-patient-count" class="pill" style="display:none;">0 patients in queue</span>
+                <div id="admin-current-patient" class="current-patient-display">
+                  <strong>No patient is being served yet.</strong>
+                  <div class="badge-group">
+                    <span class="badge waiting">Waiting</span>
                   </div>
+                  <small>Queue # — Full Name</small>
+                  <small>PH ID: N/A</small>
+                </div>
 
-                  <div id="admin-current-patient" class="current-patient-display">
-                    <strong>No patient is being served yet.</strong>
-                    <div class="badge-group">
-                      <span class="badge waiting">Waiting</span>
-                    </div>
-                    <small>Queue # — Full Name</small>
-                    <small>PH ID: N/A</small>
-                  </div>
-
-                  <div class="mockup-action-row">
-                    <button id="admin-serve-next-btn" class="mockup-act-btn btn-act-next" type="button"><i class="fa-solid fa-play"></i> Next Patient</button>
-                    <button id="admin-recall-btn" class="mockup-act-btn btn-act-recall" type="button"><i class="fa-solid fa-rotate"></i> Recall</button>
-                    <button id="admin-skip-btn" class="mockup-act-btn btn-act-skip" type="button"><i class="fa-solid fa-angles-right"></i> Skip</button>
-                    <button id="admin-finish-btn" class="mockup-act-btn btn-act-finish" type="button"><i class="fa-solid fa-check"></i> Finish</button>
-                    <button id="admin-followup-btn" class="mockup-act-btn btn-act-followup" type="button"><i class="fa-solid fa-users"></i> Send to Follow-up</button>
-                  </div>
+                <div class="mockup-action-row">
+                  <button id="admin-serve-next-btn" class="mockup-act-btn btn-act-next" type="button"><i class="fa-solid fa-play"></i> Next Patient</button>
+                  <button id="admin-recall-btn" class="mockup-act-btn btn-act-recall" type="button"><i class="fa-solid fa-rotate"></i> Recall</button>
+                  <button id="admin-skip-btn" class="mockup-act-btn btn-act-skip" type="button"><i class="fa-solid fa-angles-right"></i> Skip</button>
+                  <button id="admin-finish-btn" class="mockup-act-btn btn-act-finish" type="button"><i class="fa-solid fa-check"></i> Finish</button>
+                  <button id="admin-followup-btn" class="mockup-act-btn btn-act-followup" type="button"><i class="fa-solid fa-users"></i> Send to Follow-up</button>
                 </div>
               </div>
 
-              <!-- Right Column: Next Patient & Waiting List -->
-              <div class="admin-queue-col-right">
-                <!-- Card 3: Next Patient -->
-                <div class="card mockup-card card-next-patient">
-                  <div class="mockup-card-header">
-                    <span class="mockup-header-icon blue-circle"><i class="fa-regular fa-clock"></i></span>
-                    <h3 class="mockup-header-title">Next Patient</h3>
+              <!-- Card 2: Next Patient -->
+              <div class="card mockup-card card-next-patient">
+                <div class="mockup-card-header">
+                  <span class="mockup-header-icon blue-circle"><i class="fa-regular fa-clock"></i></span>
+                  <h3 class="mockup-header-title">Next Patient</h3>
+                </div>
+                <div id="admin-next-patient" class="next-patient-display">
+                  <strong>No queue yet.</strong>
+                  <small>Awaiting the next patient.</small>
+                </div>
+              </div>
+
+              <!-- Card 3: Add Patient -->
+              <div class="card mockup-card card-add-patient">
+                <div class="mockup-card-header">
+                  <span class="mockup-header-icon blue-circle"><i class="fa-solid fa-plus"></i></span>
+                  <h3 class="mockup-header-title">Add Patient</h3>
+                  <!-- Phones only: opens and closes the form. -->
+                  <button id="add-patient-toggle" class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="patient-form"><i class="fa-solid fa-chevron-down"></i> Open form</button>
+                </div>
+                <form id="patient-form" class="patient-form mockup-add-form" method="post" action="">
+                  <div class="mockup-form-row-4">
+                    <div class="mockup-field">
+                      <label for="patient-name">Full Name</label>
+                      <input id="patient-name" name="name" type="text" placeholder="Enter patient full name" required autocomplete="off" />
+                    </div>
+                    <div class="mockup-field">
+                      <label for="patient-philhealth-id">PhilHealth ID</label>
+                      <input id="patient-philhealth-id" name="philHealthId" type="text" placeholder="Enter PhilHealth ID" autocomplete="off" />
+                    </div>
+                    <div class="mockup-field">
+                      <label for="patient-status">Priority</label>
+                      <select id="patient-status" name="patientStatus" aria-label="Priority">
+                        <option value="regular">Regular</option>
+                        <option value="senior">Senior Citizen</option>
+                        <option value="pwd">PWD</option>
+                        <option value="emergency">Emergency</option>
+                      </select>
+                    </div>
+                    <div class="mockup-field">
+                      <label for="philhealth-status">PhilHealth Status</label>
+                      <select id="philhealth-status" name="philHealthStatus" aria-label="PhilHealth Status">
+                        <option value="no-philhealth">No PhilHealth</option>
+                        <option value="registered">Registered</option>
+                        <option value="not-registered">Not Registered</option>
+                        <option value="other-facility">Other Facility</option>
+                      </select>
+                    </div>
                   </div>
-                  <div id="admin-next-patient" class="next-patient-display">
-                    <strong>No queue yet.</strong>
-                    <small>Awaiting the next patient.</small>
+                  <div class="mockup-form-actions">
+                    <button type="submit" class="btn mockup-btn-add"><i class="fa-solid fa-plus"></i> Add Patient</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Card 4: Waiting List -->
+              <div class="card mockup-card card-waiting-list">
+                <div class="mockup-card-header waiting-list-header">
+                  <div class="waiting-header-left">
+                    <span class="mockup-header-icon blue-circle"><i class="fa-solid fa-users-viewfinder"></i></span>
+                    <h3 class="mockup-header-title">Waiting List</h3>
+                    <span id="admin-count" class="pill" style="display:none;">0 patients</span>
+                    <span class="priority-badge-info" title="Drag and drop patient rows to prioritize urgent consultations"><i class="fa-solid fa-arrows-up-down"></i> Drag & Drop to Prioritize</span>
+                  </div>
+                  <div class="waiting-header-right">
+                    <div class="mockup-search-box">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                      <input type="text" id="queue-search-filter" placeholder="Search patient..." autocomplete="off" />
+                    </div>
+                    <button type="button" class="mockup-filter-btn" title="Filter"><i class="fa-solid fa-filter"></i></button>
                   </div>
                 </div>
 
-                <!-- Card 4: Waiting List -->
-                <div class="card mockup-card card-waiting-list">
-                  <div class="mockup-card-header waiting-list-header">
-                    <div class="waiting-header-left">
-                      <span class="mockup-header-icon blue-circle"><i class="fa-solid fa-users-viewfinder"></i></span>
-                      <h3 class="mockup-header-title">Waiting List</h3>
-                      <span id="admin-count" class="pill" style="display:none;">0 patients</span>
-                      <span class="priority-badge-info" title="Drag and drop patient rows to prioritize urgent consultations"><i class="fa-solid fa-arrows-up-down"></i> Drag & Drop to Prioritize</span>
-                    </div>
-                    <div class="waiting-header-right">
-                      <div class="mockup-search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="queue-search-filter" placeholder="Search patient..." autocomplete="off" />
-                      </div>
-                      <button type="button" class="mockup-filter-btn" title="Filter"><i class="fa-solid fa-filter"></i></button>
-                    </div>
-                  </div>
-
-                  <div class="mockup-table-container">
-                    <table class="mockup-queue-table">
-                      <thead>
-                        <tr>
-                          <th class="th-drag" title="Drag to reorder priority"><i class="fa-solid fa-grip-vertical"></i></th>
-                          <th>Queue No.</th>
-                          <th>Patient</th>
-                          <th>Priority</th>
-                          <th>Status</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody id="patient-list"></tbody>
-                    </table>
-                  </div>
+                <div class="mockup-table-container">
+                  <table class="mockup-queue-table card-table">
+                    <thead>
+                      <tr>
+                        <th class="th-drag" title="Drag to reorder priority"><i class="fa-solid fa-grip-vertical"></i></th>
+                        <th>Queue No.</th>
+                        <th>Patient</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="patient-list"></tbody>
+                  </table>
                 </div>
               </div>
             </div>
           </div>
-
           <!-- Patient Records Page -->
           <div id="page-records" class="page-section">
             <div class="page-header">
